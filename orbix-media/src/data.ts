@@ -1,0 +1,364 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import { ServiceItem, IndustryItem, StatItem, ProcessStep, FeatureItem, ProjectItem } from './types';
+
+export const servicesData: ServiceItem[] = [
+  {
+    id: 'smm',
+    title: 'Social Media Marketing',
+    description: 'Grow a loyal community and drive organic engagement across all platforms with data-backed content playbooks.',
+    category: 'Marketing',
+    icon: 'Share2'
+  },
+  {
+    id: 'instagram',
+    title: 'Instagram Marketing',
+    description: 'Scale your presence with viral Reels, visually stunning grids, active Stories, and influencer outreach.',
+    category: 'Marketing',
+    icon: 'Instagram'
+  },
+  {
+    id: 'facebook',
+    title: 'Facebook Marketing',
+    description: 'Build community, leverage FB Groups, optimize page engagement, and establish local trust.',
+    category: 'Marketing',
+    icon: 'Facebook'
+  },
+  {
+    id: 'linkedin',
+    title: 'LinkedIn Marketing',
+    description: 'Establish B2B thought leadership, run executive branding campaigns, and drive high-quality corporate leads.',
+    category: 'Marketing',
+    icon: 'Linkedin'
+  },
+  {
+    id: 'youtube',
+    title: 'YouTube Marketing',
+    description: 'Maximize video reach, write high-retention scripts, optimize thumbnails, and master YouTube SEO.',
+    category: 'Marketing',
+    icon: 'Youtube'
+  },
+  {
+    id: 'meta-ads',
+    title: 'Meta Ads',
+    description: 'Hyper-targeted advertising on Instagram and Facebook designed for high ROAS and low acquisition costs.',
+    category: 'Marketing',
+    icon: 'Target'
+  },
+  {
+    id: 'google-ads',
+    title: 'Google Ads',
+    description: 'Capture high-intent traffic through search, display, and YouTube ad campaigns optimized for immediate conversion.',
+    category: 'Marketing',
+    icon: 'Search'
+  },
+  {
+    id: 'seo',
+    title: 'SEO',
+    description: 'Rank for high-value keywords, build domain authority, and generate predictable, free organic search traffic.',
+    category: 'Web & Tech',
+    icon: 'TrendingUp'
+  },
+  {
+    id: 'local-seo',
+    title: 'Local SEO',
+    description: 'Dominating local search and Google Maps to bring high-intent customers straight to your local business.',
+    category: 'Web & Tech',
+    icon: 'MapPin'
+  },
+  {
+    id: 'web-design',
+    title: 'Website Design',
+    description: 'Bespoke, award-winning UI/UX layouts styled with fluid layouts, dark aesthetics, and conversions in mind.',
+    category: 'Web & Tech',
+    icon: 'Layout'
+  },
+  {
+    id: 'web-dev',
+    title: 'Website Development',
+    description: 'Lightning-fast, mobile-first websites built using modern front-end technologies for ultimate performance.',
+    category: 'Web & Tech',
+    icon: 'Code2'
+  },
+  {
+    id: 'branding',
+    title: 'Branding',
+    description: 'Develop cohesive brand strategies, core values, guidelines, and visual identities that command industry respect.',
+    category: 'Creative & Brand',
+    icon: 'Sparkles'
+  },
+  {
+    id: 'logo-design',
+    title: 'Logo Design',
+    description: 'Vector logo design that scales elegantly from favicons to massive billboards, representing your unique core.',
+    category: 'Creative & Brand',
+    icon: 'Award'
+  },
+  {
+    id: 'graphic-design',
+    title: 'Graphic Design',
+    description: 'Eye-catching creatives, brochures, banners, and digital marketing assets designed with flawless precision.',
+    category: 'Creative & Brand',
+    icon: 'Palette'
+  },
+  {
+    id: 'content-creation',
+    title: 'Content Creation',
+    description: 'Compelling copywriting, blog articles, and visual assets designed to educate, entertain, and convert.',
+    category: 'Creative & Brand',
+    icon: 'PenTool'
+  },
+  {
+    id: 'video-editing',
+    title: 'Video Editing',
+    description: 'High-energy, retention-focused video editing for Reels, TikToks, shorts, and professional long-form content.',
+    category: 'Creative & Brand',
+    icon: 'Video'
+  },
+  {
+    id: 'motion-graphics',
+    title: 'Motion Graphics',
+    description: 'Animate complex concepts with custom 2D/3D motion graphics, kinetic typography, and custom transitions.',
+    category: 'Creative & Brand',
+    icon: 'Activity'
+  },
+  {
+    id: 'ai-automation',
+    title: 'AI Automation',
+    description: 'Integrate intelligent LLM agents, automated lead qualification, smart scheduling, and AI agents into your workflows.',
+    category: 'Strategy & AI',
+    icon: 'Cpu'
+  },
+  {
+    id: 'marketing-strategy',
+    title: 'Marketing Strategy',
+    description: 'Complete multi-channel marketing architecture aligned to your immediate MRR and LTV scaling goals.',
+    category: 'Strategy & AI',
+    icon: 'Compass'
+  },
+  {
+    id: 'email-marketing',
+    title: 'Email Marketing',
+    description: 'High-converting lifecycle sequences, behavioral abandon flows, and weekly editorial broadcasts that print revenue.',
+    category: 'Marketing',
+    icon: 'Mail'
+  },
+  {
+    id: 'whatsapp-marketing',
+    title: 'WhatsApp Marketing',
+    description: 'Unlock 98% open rates with personalized marketing broadcasts, order alerts, and automated chat sequences.',
+    category: 'Marketing',
+    icon: 'MessageSquare'
+  },
+  {
+    id: 'lead-gen',
+    title: 'Lead Generation',
+    description: 'Build lists of pre-qualified decisions makers, warm prospects, or direct consumer inquiries matching your ICP.',
+    category: 'Marketing',
+    icon: 'Users'
+  },
+  {
+    id: 'cro',
+    title: 'Conversion Optimization',
+    description: 'A/B testing, user session recording analysis, and psychological trigger adjustments to double landing page rates.',
+    category: 'Web & Tech',
+    icon: 'Gauge'
+  }
+];
+
+export const industriesData: IndustryItem[] = [
+  { id: 'hc', title: 'Healthcare', description: 'Patient-centric funnels, HIPAA-compliant local visibility, and professional reputation systems.', icon: 'HeartPulse' },
+  { id: 're', title: 'Real Estate', description: 'Hyper-local lead generation, virtual tour visual assets, and agent authority building.', icon: 'Home' },
+  { id: 'rest', title: 'Restaurants', description: 'Mouth-watering content strategy, local Google Maps ranking, and delivery app optimization.', icon: 'Utensils' },
+  { id: 'hotel', title: 'Hotels', description: 'Immersive visual storytelling, brand building, and low-fee direct booking marketing campaigns.', icon: 'Building' },
+  { id: 'edu', title: 'Education', description: 'Student recruitment marketing, course launch strategies, and educational content production.', icon: 'GraduationCap' },
+  { id: 'saas', title: 'SaaS', description: 'Product-led growth support, search engines, high-intent Google Ads, and custom demo funnels.', icon: 'Cloud' },
+  { id: 'ai-st', title: 'AI Startups', description: 'Sleek product showcase videos, launch campaigns, and community growth on X, Discord & LinkedIn.', icon: 'Cpu' },
+  { id: 'cyber', title: 'Cybersecurity', description: 'Trust-centric content, premium B2B whitepapers, and highly segmented executive lead generation.', icon: 'ShieldAlert' },
+  { id: 'ecom', title: 'E-commerce', description: 'High-conversion product videos, Meta ads optimized for high ROAS, and retention email flows.', icon: 'ShoppingBag' },
+  { id: 'fashion', title: 'Fashion', description: 'Aesthetic visual direction, influencer seeding programs, and viral Instagram/TikTok campaigns.', icon: 'Shirt' },
+  { id: 'beauty', title: 'Beauty', description: 'UGC content creation, micro-influencer strategies, and highly visual product benefit messaging.', icon: 'Sparkles' },
+  { id: 'fit', title: 'Fitness', description: 'Before/after transformation funnels, app installs, and personal trainer reputation expansion.', icon: 'Dumbbell' },
+  { id: 'fin', title: 'Finance', description: 'Compliance-aware campaigns, investment newsletter growth, and premium authority building.', icon: 'Coins' },
+  { id: 'law', title: 'Law Firms', description: 'High-intent search campaigns, professional headshots, and local Google Business profile SEO.', icon: 'Scale' },
+  { id: 'manuf', title: 'Manufacturing', description: 'Industrial B2B lead generation, showcase video shoots, and international trade-show support.', icon: 'Factory' },
+  { id: 'it', title: 'IT Companies', description: 'Technical recruitment pipelines, expert whitepapers, and case study promotion campaigns.', icon: 'Laptop' },
+  { id: 'local-b', title: 'Local Businesses', description: 'Dominating local circles, community sponsorships, and continuous reviews generation pipelines.', icon: 'Store' },
+  { id: 'pers-b', title: 'Personal Brands', description: 'Short-form visual editing, weekly podcast production, and premium newsletter monetization.', icon: 'UserCheck' },
+  { id: 'creators', title: 'Content Creators', description: 'Sponsor deck production, platform cross-pollination, and custom brand/merch lines development.', icon: 'Clapperboard' }
+];
+
+export const whyChooseUsData: FeatureItem[] = [
+  {
+    id: 'ai-mkt',
+    title: 'AI-Powered Marketing',
+    description: 'We leverage advanced predictive analytics, smart semantic copywriting tools, and real-time bid managers to execute with a speed and scale standard agencies cannot match.',
+    icon: 'Brain'
+  },
+  {
+    id: 'data-dec',
+    title: 'Data-Driven Decisions',
+    description: 'No guesswork. Every budget allocation, content format, and audience targeting decision is justified by rigorous empirical data and comprehensive attribution testing.',
+    icon: 'LineChart'
+  },
+  {
+    id: 'cre-br',
+    title: 'Creative Branding',
+    description: 'Our award-winning design lab produces visuals and messaging that cut through the noise, leaving a deep, unforgettable impression on your target market.',
+    icon: 'Palette'
+  },
+  {
+    id: 'roi-camp',
+    title: 'ROI-Focused Campaigns',
+    description: 'We measure success in cold hard revenue, recurring client value (LTV), and cash generation—not vanity metrics, fake impressions, or empty followers counts.',
+    icon: 'PiggyBank'
+  },
+  {
+    id: 'fast-del',
+    title: 'Fast Delivery',
+    description: 'Time-to-market is a competitive edge. We move exceptionally fast, shipping high-impact visual assets and ad campaigns in hours rather than weeks.',
+    icon: 'Zap'
+  },
+  {
+    id: 'ded-team',
+    title: 'Dedicated Team',
+    description: 'Gain immediate access to full-stack senior growth experts, visual directors, world-class copywriters, and developers entirely aligned with your business.',
+    icon: 'HeartHandshake'
+  },
+  {
+    id: 'trans-rep',
+    title: 'Transparent Reporting',
+    description: 'Real-time custom dashboards track exact performance metrics, giving you absolute visibility over every single marketing dollar spent and earned.',
+    icon: 'Eye'
+  },
+  {
+    id: 'lt-growth',
+    title: 'Long-Term Growth Strategy',
+    description: 'We build durable client acquisition machines and domain authority that compound over time, ensuring your business stays dominant for years to come.',
+    icon: 'BarChart3'
+  }
+];
+
+export const processStepsData: ProcessStep[] = [
+  {
+    stepNumber: 1,
+    title: 'Discovery & Audit',
+    description: 'We perform a comprehensive evaluation of your existing conversion funnels, competitors, target audience, and industry keyword opportunities to build a baseline profile.',
+    icon: 'Search'
+  },
+  {
+    stepNumber: 2,
+    title: 'Strategy Formulation',
+    description: 'We outline a customized multi-channel execution plan, detailing precise budget distribution, content calendar direction, keyword priorities, and core tracking KPIs.',
+    icon: 'Workflow'
+  },
+  {
+    stepNumber: 3,
+    title: 'Flawless Execution',
+    description: 'Our specialists launch your premium ads, deploy high-performance code, publish optimized creatives, and initiate automation models according to the roadmap.',
+    icon: 'Rocket'
+  },
+  {
+    stepNumber: 4,
+    title: 'Growth & Optimization',
+    description: 'We analyze real-time performance, perform continuous split testing, adjust bids, and refine content to consistently lower acquisition costs and drive maximum ROAS.',
+    icon: 'Flame'
+  }
+];
+
+export const featuredProjectsData: ProjectItem[] = [
+  {
+    id: 'proj1',
+    title: 'Next-Gen FinTech UI/UX & Launch',
+    category: 'Website Design & Development',
+    description: 'A dark, sleek, premium web application for a Silicon Valley fintech startup, optimized for high conversion rates with smooth page loaders and intuitive micro-interactions.',
+    image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80',
+    tags: ['Next.js', 'Framer Motion', 'Conversion Optimization']
+  },
+  {
+    id: 'proj2',
+    title: 'Apex AI Brand Identity',
+    category: 'Brand Identity & Logo Design',
+    description: 'Crafted a holistic visual system, logo suite, custom brand fonts, and guidelines representing the cutting edge of modern AI model fine-tuning startups.',
+    image: 'https://images.unsplash.com/photo-1618005198143-d3667bc351ac?auto=format&fit=crop&w=800&q=80',
+    tags: ['Vector Logo', 'Typography', 'Brand Manual']
+  },
+  {
+    id: 'proj3',
+    title: 'Aura Skincare Omnichannel',
+    category: 'Social Media & Influencer Campaigns',
+    description: 'Scaled organic Instagram and TikTok views to over 4.2 Million in 90 days, coordinating highly targeted creator gifting and aesthetic UGC content loops.',
+    image: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=80',
+    tags: ['TikTok Sensation', 'UGC Content', 'Organic Viral']
+  },
+  {
+    id: 'proj4',
+    title: 'Zenith SaaS Acquisition Campaign',
+    category: 'Paid Advertising (Meta & Google Ads)',
+    description: 'Designed and executed full-funnel Meta and Search ad assets, driving 14,000+ trial signups in 60 days with a staggering 340% increase in ROAS.',
+    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80',
+    tags: ['Meta Ads', 'Search Engine Ads', 'Copywriting Scaling']
+  },
+  {
+    id: 'proj5',
+    title: 'Prism Real Estate Sales Portal',
+    category: 'Landing Pages & Funnels',
+    description: 'Created a high-converting, single-screen interactive marketing page for a premium luxury real estate project, securing 380+ pre-sales registrations.',
+    image: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80',
+    tags: ['Tailwind', 'High-Intent Funnel', 'Framer Motion']
+  },
+  {
+    id: 'proj6',
+    title: 'Aero Logistics Motion Graphics',
+    category: 'Creative Design & Videography',
+    description: 'A 3D animated explainer video utilizing kinetic typography and custom illustrations, explaining complex supply chains inside of 60 seconds.',
+    image: 'https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=800&q=80',
+    tags: ['Motion Design', 'Scriptwriting', 'Audio Integration']
+  },
+  {
+    id: 'proj7',
+    title: 'Hyper-Scale Ecom Q4 Campaign',
+    category: 'Marketing Campaigns',
+    description: 'A holistic, end-to-end multi-channel Black Friday strategy coordinating SMS broadcasts, Meta ads, custom landing pages, and email flows.',
+    image: 'https://images.unsplash.com/photo-1511556532299-8f662fc26c06?auto=format&fit=crop&w=800&q=80',
+    tags: ['E-Commerce Masterclass', 'SMS Flows', 'Meta Ads']
+  }
+];
+
+export const statisticsData: StatItem[] = [
+  {
+    id: 'stat1',
+    value: 26,
+    suffix: '+',
+    label: 'Projects Completed',
+    description: 'High-performing web platforms, branding overhauls, and scaled campaigns.',
+    icon: 'Briefcase'
+  },
+  {
+    id: 'stat2',
+    value: 18,
+    suffix: '+',
+    label: 'Happy Clients',
+    description: 'Sustained B2B partnerships, local business leaders, and hyper-scale startups.',
+    icon: 'Smile'
+  },
+  {
+    id: 'stat3',
+    value: 100,
+    suffix: '%',
+    label: 'Commitment',
+    description: 'We operate as an extension of your board, entirely aligned with your output.',
+    icon: 'Heart'
+  },
+  {
+    id: 'stat4',
+    value: 360,
+    suffix: '°',
+    label: 'Marketing Solutions',
+    description: 'Unifying design, paid strategies, high-speed code, and intelligent AI models.',
+    icon: 'Globe'
+  }
+];

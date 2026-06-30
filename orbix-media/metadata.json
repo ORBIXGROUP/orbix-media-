@@ -1,0 +1,6 @@
+{
+  "name": "Orbix Media",
+  "description": "Premium landing page for Orbix Media - a full-service AI-powered digital marketing agency.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

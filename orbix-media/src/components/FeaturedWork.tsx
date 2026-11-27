@@ -126,7 +126,7 @@ export default function FeaturedWork() {
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
                 key={proj.id}
-                className="group relative h-[280px] sm:h-[320px] border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] overflow-hidden transition-all duration-200 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+                className="group relative h-[230px] sm:h-[270px] border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] overflow-hidden transition-all duration-200 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
                 role="button"
                 tabIndex={0}
                 aria-label={`Open ${proj.title} project details`}
@@ -147,7 +147,7 @@ export default function FeaturedWork() {
                     referrerPolicy="no-referrer"
                     loading="lazy"
                     decoding="async"
-                    className={`w-full h-full transition-transform duration-700 group-hover:scale-105 ${proj.filters?.includes('Software') ? 'object-contain bg-white p-4' : 'object-cover'}`}
+                    className={`w-full h-full transition-transform duration-700 group-hover:scale-105 ${proj.filters?.includes('Software') ? 'object-contain bg-[#faf8f3] p-3 sm:p-4' : 'object-cover'}`}
                   />
                   {/* Overlay shadow gradient */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent transition-opacity duration-300" />

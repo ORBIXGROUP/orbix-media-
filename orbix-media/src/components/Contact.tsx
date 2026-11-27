@@ -5,7 +5,7 @@
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Mail, Phone, MapPin, Clock, Send, CheckCircle2, AlertCircle, Sparkles, Instagram, Linkedin, Twitter, Youtube } from 'lucide-react';
+import { Mail, MapPin, Send, CheckCircle2, AlertCircle, Sparkles } from 'lucide-react';
 import emailjs from '@emailjs/browser';
 import { ContactFormData } from '../types';
 
@@ -66,81 +66,46 @@ export default function Contact() {
       return;
     }
 
-    setIsSubmitting(true);
-
-    // Retrieve environment variables
     const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
     const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
     const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
 
-    // Detect if credentials are unconfigured or placeholder defaults
-    const isMockMode =
-      !publicKey ||
-      !serviceId ||
-      !templateId ||
-      publicKey === 'YOUR_EMAILJS_PUBLIC_KEY' ||
-      serviceId === 'YOUR_EMAILJS_SERVICE_ID' ||
-      templateId === 'YOUR_EMAILJS_TEMPLATE_ID';
+    if (!publicKey || !serviceId || !templateId) {
+      showToastNotification('error', 'The email form is not connected yet. Please email agencydmr854@gmail.com directly.');
+      return;
+    }
 
+    setIsSubmitting(true);
     try {
-      if (isMockMode) {
-        // Simulating highly polished server response for a flawless preview
-        console.warn(
-          'EmailJS is in MOCK demo mode because VITE_EMAILJS environment variables are not yet configured in Settings. Simulating secure submission...'
-        );
-        await new Promise((resolve) => setTimeout(resolve, 1800));
-        
-        showToastNotification(
-          'success',
-          'Proposal submitted! [Demo Mode] Your request was processed perfectly. Real emails will trigger once EmailJS env keys are added.'
-        );
-        
-        // Reset form
-        setFormData({
-          fullName: '',
-          email: '',
-          phone: '',
-          companyName: '',
-          website: '',
-          service: '',
-          budget: '',
-          message: ''
-        });
-      } else {
-        // Actual complete EmailJS submission
-        const templateParams = {
-          from_name: formData.fullName,
-          from_email: formData.email,
-          phone: formData.phone,
-          company: formData.companyName,
-          website: formData.website || 'N/A',
-          service_interested: formData.service,
-          budget_bracket: formData.budget,
-          message: formData.message,
-          to_name: 'Orbix Media Admissions Team'
-        };
+      const templateParams = {
+        from_name: formData.fullName.trim(),
+        from_email: formData.email.trim(),
+        phone: formData.phone.trim(),
+        company: formData.companyName.trim(),
+        website: formData.website.trim() || 'N/A',
+        service_interested: formData.service,
+        budget_bracket: formData.budget,
+        message: formData.message.trim(),
+        to_name: 'Orbix Media'
+      };
 
-        const response = await emailjs.send(serviceId, templateId, templateParams, publicKey);
-        
-        if (response.status === 200) {
-          showToastNotification('success', 'Thank you! Your growth request has been securely sent. An executive will email you within 2 business hours.');
-          setFormData({
-            fullName: '',
-            email: '',
-            phone: '',
-            companyName: '',
-            website: '',
-            service: '',
-            budget: '',
-            message: ''
-          });
-        } else {
-          throw new Error('EmailJS response code unsuccessful');
-        }
-      }
-    } catch (err: any) {
-      console.error('Inquiry transmission failed:', err);
-      showToastNotification('error', 'Inquiry transmission failed. Please contact us directly at contact@orbixmedia.com.');
+      const response = await emailjs.send(serviceId, templateId, templateParams, publicKey);
+      if (response.status !== 200) throw new Error('EmailJS rejected the inquiry');
+
+      showToastNotification('success', 'Thanks for getting in touch. Your inquiry has been sent successfully.');
+      setFormData({
+        fullName: '',
+        email: '',
+        phone: '',
+        companyName: '',
+        website: '',
+        service: '',
+        budget: '',
+        message: ''
+      });
+    } catch (error) {
+      console.error('Inquiry transmission failed:', error);
+      showToastNotification('error', 'We could not send your inquiry. Please email agencydmr854@gmail.com directly.');
     } finally {
       setIsSubmitting(false);
     }
@@ -203,18 +168,6 @@ export default function Contact() {
 
               <div className="flex items-start gap-4">
                 <div className="w-10 h-10 bg-black border border-black flex items-center justify-center text-white shrink-0 mt-0.5">
-                  <Phone className="w-5 h-5" />
-                </div>
-                <div>
-                  <h4 className="text-[10px] font-mono font-bold text-gray-500 uppercase tracking-widest">Direct Hotline</h4>
-                  <a href="tel:+18005556729" className="text-sm sm:text-base font-black text-black hover:text-brand-green-dark transition-colors mt-0.5 inline-block">
-                    +1 (800) 555-ORBIX (6729)
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <div className="w-10 h-10 bg-black border border-black flex items-center justify-center text-white shrink-0 mt-0.5">
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
@@ -225,46 +178,8 @@ export default function Contact() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-4">
-                <div className="w-10 h-10 bg-black border border-black flex items-center justify-center text-white shrink-0 mt-0.5">
-                  <Clock className="w-5 h-5" />
-                </div>
-                <div>
-                  <h4 className="text-[10px] font-mono font-bold text-gray-500 uppercase tracking-widest">Operating Hours</h4>
-                  <p className="text-sm sm:text-base font-black text-black mt-0.5">
-                    Monday – Friday: 08:00 – 18:00 (PST)
-                  </p>
-                </div>
-              </div>
             </div>
 
-            {/* Social Media Link Icons */}
-            <div>
-              <h4 className="text-[10px] font-mono text-gray-500 uppercase tracking-[0.2em] mb-4 font-bold">
-                Follow Orbix Channels
-              </h4>
-              <div className="flex items-center gap-3">
-                {[
-                  { icon: Instagram, href: 'https://instagram.com/orbixmedia' },
-                  { icon: Linkedin, href: 'https://linkedin.com/company/orbixmedia' },
-                  { icon: Twitter, href: 'https://twitter.com/orbixmedia' },
-                  { icon: Youtube, href: 'https://youtube.com/orbixmedia' }
-                ].map((social, sIdx) => {
-                  const Icon = social.icon;
-                  return (
-                    <a
-                      key={sIdx}
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-10 h-10 border-2 border-black bg-white flex items-center justify-center text-black hover:bg-brand-green shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[-1px] hover:translate-y-[-1px] transition-all"
-                    >
-                      <Icon className="w-5 h-5" />
-                    </a>
-                  );
-                })}
-              </div>
-            </div>
           </div>
 
           {/* Right Column: Premium Contact Form */}
@@ -276,15 +191,17 @@ export default function Contact() {
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
               className="bg-white border-2 border-black p-8 md:p-10 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] relative overflow-hidden"
             >
-              <form onSubmit={handleSubmit} className="flex flex-col gap-6" id="lead-form">
+              <form onSubmit={handleSubmit} className="flex flex-col gap-6" id="lead-form" aria-label="Project inquiry form">
                 
                 {/* Name & Email Row */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="flex flex-col gap-2">
-                    <label className="text-xs font-mono font-bold text-black uppercase tracking-wider">Full Name *</label>
+                    <label htmlFor="fullName" className="text-xs font-mono font-bold text-black uppercase tracking-wider">Full Name *</label>
                     <input
+                      id="fullName"
                       type="text"
                       name="fullName"
+                      required
                       value={formData.fullName}
                       onChange={handleInputChange}
                       placeholder="e.g. Richard Hendricks"
@@ -296,10 +213,12 @@ export default function Contact() {
                   </div>
 
                   <div className="flex flex-col gap-2">
-                    <label className="text-xs font-mono font-bold text-black uppercase tracking-wider">Email Address *</label>
+                    <label htmlFor="email" className="text-xs font-mono font-bold text-black uppercase tracking-wider">Email Address *</label>
                     <input
+                      id="email"
                       type="email"
                       name="email"
+                      required
                       value={formData.email}
                       onChange={handleInputChange}
                       placeholder="e.g. richard@piedpiper.com"
@@ -314,10 +233,12 @@ export default function Contact() {
                 {/* Phone & Company Row */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="flex flex-col gap-2">
-                    <label className="text-xs font-mono font-bold text-black uppercase tracking-wider">Phone Number *</label>
+                    <label htmlFor="phone" className="text-xs font-mono font-bold text-black uppercase tracking-wider">Phone Number *</label>
                     <input
+                      id="phone"
                       type="tel"
                       name="phone"
+                      required
                       value={formData.phone}
                       onChange={handleInputChange}
                       placeholder="e.g. +1 (555) 019-2834"
@@ -329,10 +250,12 @@ export default function Contact() {
                   </div>
 
                   <div className="flex flex-col gap-2">
-                    <label className="text-xs font-mono font-bold text-black uppercase tracking-wider">Company Name *</label>
+                    <label htmlFor="companyName" className="text-xs font-mono font-bold text-black uppercase tracking-wider">Company Name *</label>
                     <input
+                      id="companyName"
                       type="text"
                       name="companyName"
+                      required
                       value={formData.companyName}
                       onChange={handleInputChange}
                       placeholder="e.g. Pied Piper Inc."
@@ -361,9 +284,11 @@ export default function Contact() {
                   </div>
 
                   <div className="flex flex-col gap-2">
-                    <label className="text-xs font-mono font-bold text-black uppercase tracking-wider">Service Interested In *</label>
+                    <label htmlFor="service" className="text-xs font-mono font-bold text-black uppercase tracking-wider">Service Interested In *</label>
                     <select
+                      id="service"
                       name="service"
+                      required
                       value={formData.service}
                       onChange={handleInputChange}
                       className={`px-4 py-3 bg-white border-2 ${
@@ -386,28 +311,33 @@ export default function Contact() {
 
                 {/* Budget Range Dropdown */}
                 <div className="flex flex-col gap-2">
-                  <label className="text-xs font-mono font-bold text-black uppercase tracking-wider">Monthly Budget Bracket *</label>
+                  <label htmlFor="budget" className="text-xs font-mono font-bold text-black uppercase tracking-wider">Monthly Budget (INR) *</label>
                   <select
+                    id="budget"
                     name="budget"
+                    required
                     value={formData.budget}
                     onChange={handleInputChange}
                     className={`px-4 py-3 bg-white border-2 ${
                       errors.budget ? 'border-red-600' : 'border-black'
                     } text-black outline-none text-sm transition-all shadow-[2px_2px_0px_0px_rgba(0,0,0,0.15)]`}
                   >
-                    <option value="" disabled className="text-gray-400 bg-white">Select monthly ad/service budget...</option>
-                    <option value="1,000 INR – 5,000 INR" className="bg-white text-black">1,000 INR – 5,000 INR / month</option>
-                    <option value="5,000 INR – 10,000 INR" className="bg-white text-black">5,000 INR – 10,000 INR / month</option>
-                    <option value="10,000 INR+" className="bg-white text-black">10,000 INR+ / month</option>
+                    <option value="" disabled className="text-gray-400 bg-white">Select monthly project budget...</option>
+                    <option value="Below INR 10,000" className="bg-white text-black">Below ₹10,000 / month</option>
+                    <option value="INR 10,000–25,000" className="bg-white text-black">₹10,000–₹25,000 / month</option>
+                    <option value="INR 25,000–50,000" className="bg-white text-black">₹25,000–₹50,000 / month</option>
+                    <option value="INR 50,000+" className="bg-white text-black">₹50,000+ / month</option>
                   </select>
                   {errors.budget && <span className="text-[10px] text-red-600 font-mono mt-0.5">{errors.budget}</span>}
                 </div>
 
                 {/* Message TextArea */}
                 <div className="flex flex-col gap-2">
-                  <label className="text-xs font-mono font-bold text-black uppercase tracking-wider">Brief Message / Goals *</label>
-                  <textarea
-                    name="message"
+                    <label htmlFor="message" className="text-xs font-mono font-bold text-black uppercase tracking-wider">Brief Message / Goals *</label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      required
                     rows={4}
                     value={formData.message}
                     onChange={handleInputChange}
@@ -453,6 +383,8 @@ export default function Contact() {
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
             className="fixed bottom-6 right-6 z-50 p-4 border-2 border-black bg-white flex items-start gap-3.5 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] max-w-sm"
             id="toast-notification-banner"
+            role={toast.type === 'error' ? 'alert' : 'status'}
+            aria-live={toast.type === 'error' ? 'assertive' : 'polite'}
           >
             {toast.type === 'success' ? (
               <CheckCircle2 className="w-5 h-5 text-brand-green-dark shrink-0 mt-0.5" />
@@ -468,7 +400,9 @@ export default function Contact() {
               </p>
             </div>
             <button
+              type="button"
               onClick={() => setToast(null)}
+              aria-label="Dismiss notification"
               className="text-black hover:bg-gray-100 font-mono text-xs px-1.5 border border-black"
             >
               ×

@@ -48,6 +48,7 @@ export interface ProjectItem {
   filters?: string[];
   description: string;
   image: string;
+  gallery?: { src: string; alt: string; caption: string }[];
   tags: string[];
   challenge: string;
   approach: string;

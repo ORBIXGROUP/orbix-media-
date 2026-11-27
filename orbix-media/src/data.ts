@@ -367,6 +367,11 @@ export const featuredProjectsData: ProjectItem[] = [
     category: 'Applications & Software',
     description: 'A mobile-first shopping concept for handmade goods, with product discovery, a featured shipping promotion and clear product categories.',
     image: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-dXUAb3hD1qF5LfLPa7YBv9zJ4HwDhK.png',
+    gallery: [
+      { src: '/crafthunt-browse.png', alt: 'CraftHunt handmade marketplace product browsing screen', caption: 'Discover handmade goods' },
+      { src: '/crafthunt-product.png', alt: 'CraftHunt handmade ceramic mug product detail screen', caption: 'Explore product details' },
+      { src: '/crafthunt-categories.png', alt: 'CraftHunt mobile app craft category discovery screen', caption: 'Browse craft categories' }
+    ],
     tags: ['Mobile Application', 'E-commerce', 'Product Discovery'],
     filters: ['Applications', 'Software'],
     challenge: 'Independent makers needed a friendly mobile-first way to discover handcrafted products and understand the value of the marketplace.',

@@ -3,21 +3,56 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Eye, X, Award, CheckCircle2 } from 'lucide-react';
+import { Eye } from 'lucide-react';
 import { featuredProjectsData } from '../data';
 import { ProjectItem } from '../types';
+import ProjectCaseStudy from './ProjectCaseStudy';
 
 export default function FeaturedWork() {
   const [activeFilter, setActiveFilter] = useState<string>('All');
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(() => {
+    if (typeof window === 'undefined') return null;
+    const projectId = new URLSearchParams(window.location.search).get('project');
+    return featuredProjectsData.find((project) => project.id === projectId) ?? null;
+  });
 
   const filters = ['All', 'Websites', 'Applications', 'Branding', 'Software', 'Creative Development'];
 
   const filteredProjects = featuredProjectsData.filter((project) =>
     activeFilter === 'All' || project.filters?.includes(activeFilter)
   );
+
+  useEffect(() => {
+    const syncProjectFromUrl = () => {
+      const projectId = new URLSearchParams(window.location.search).get('project');
+      setSelectedProject(featuredProjectsData.find((project) => project.id === projectId) ?? null);
+    };
+
+    window.addEventListener('popstate', syncProjectFromUrl);
+    return () => window.removeEventListener('popstate', syncProjectFromUrl);
+  }, []);
+
+  const navigateProject = (project: ProjectItem) => {
+    const url = new URL(window.location.href);
+    url.searchParams.set('project', project.id);
+    window.history.pushState({ orbixProject: true }, '', url);
+    setSelectedProject(project);
+  };
+
+  const closeProject = () => {
+    const url = new URL(window.location.href);
+    url.searchParams.delete('project');
+    window.history.replaceState({}, '', url);
+    setSelectedProject(null);
+  };
+
+  const selectedIndex = selectedProject
+    ? featuredProjectsData.findIndex((project) => project.id === selectedProject.id)
+    : -1;
+  const previousProject = featuredProjectsData[(selectedIndex - 1 + featuredProjectsData.length) % featuredProjectsData.length];
+  const nextProject = featuredProjectsData[(selectedIndex + 1) % featuredProjectsData.length];
 
   return (
     <section className="py-24 bg-white text-black relative border-b-2 border-black" id="work">
@@ -99,10 +134,10 @@ export default function FeaturedWork() {
                 onKeyDown={(event) => {
                   if (event.key === 'Enter' || event.key === ' ') {
                     event.preventDefault();
-                    setSelectedProject(proj);
+                    navigateProject(proj);
                   }
                 }}
-                onClick={() => setSelectedProject(proj)}
+                onClick={() => navigateProject(proj)}
               >
                 {/* Image background with zoom on hover */}
                 <div className="absolute inset-0 z-0">
@@ -158,114 +193,15 @@ export default function FeaturedWork() {
         </motion.div>
       </div>
 
-      {/* Case Study SPEC modal overlay */}
-      <AnimatePresence>
-        {selectedProject && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
-            id="portfolio-case-study-modal"
-          >
-            {/* Modal Box */}
-            <motion.div
-              initial={{ scale: 0.95, y: 20 }}
-              animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.95, y: 20 }}
-              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className="relative w-full max-w-3xl bg-white border-2 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] overflow-hidden p-6 md:p-8 flex flex-col md:flex-row gap-8 max-h-[90vh] overflow-y-auto text-black"
-              role="dialog"
-              aria-modal="true"
-              aria-label={`${selectedProject.title} project details`}
-            >
-              {/* Close Button */}
-              <button
-                onClick={() => setSelectedProject(null)}
-                aria-label="Close project details"
-                className="absolute top-5 right-5 text-black hover:bg-brand-green p-1.5 bg-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all cursor-pointer z-30"
-                id="close-modal-btn"
-              >
-                <X className="w-5 h-5" />
-              </button>
-
-              {/* Left Column: Media & Highlights */}
-              <div className="w-full md:w-[45%] flex flex-col gap-4">
-                <div className="h-[220px] overflow-hidden border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-                  <img
-                    src={selectedProject.image}
-                    alt={selectedProject.title}
-                    referrerPolicy="no-referrer"
-                    className={`w-full h-full ${selectedProject.filters?.includes('Software') ? 'object-contain bg-white p-3' : 'object-cover'}`}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <div className="bg-gray-50 border-2 border-black p-4 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] flex items-center gap-3">
-                  <div className="w-9 h-9 bg-brand-green border border-black flex items-center justify-center text-black">
-                    <Award className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h4 className="text-[9px] font-mono text-gray-500 uppercase tracking-widest font-bold">Outcome</h4>
-                    <p className="text-xs font-black text-black mt-0.5 uppercase">Top-Tier Campaign Winner</p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Right Column: Descriptions & Details */}
-              <div className="flex-1 flex flex-col justify-between">
-                <div>
-                  <span className="text-[10px] font-mono font-bold text-gray-500 uppercase tracking-widest">
-                    {selectedProject.category}
-                  </span>
-                  <h3 className="text-2xl font-display font-black uppercase tracking-tight text-black mt-1 mb-4">
-                    {selectedProject.title}
-                  </h3>
-                  <p className="text-xs text-gray-700 leading-relaxed mb-6 font-medium">
-                    {selectedProject.description}
-                  </p>
-
-                  {/* Highlights Bullet List */}
-                  <h4 className="text-[10px] font-mono font-bold text-black uppercase tracking-widest mb-3">
-                    Project Deliverables:
-                  </h4>
-                  <ul className="flex flex-col gap-2.5 mb-6 text-xs text-gray-700 font-medium">
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-brand-green-dark shrink-0" />
-                      <span>Custom interactive UI/UX components</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-brand-green-dark shrink-0" />
-                      <span>High-converting client acquisition funnels</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-brand-green-dark shrink-0" />
-                      <span>Advanced analytics and search SEO configurations</span>
-                    </li>
-                  </ul>
-                </div>
-
-                <div className="flex items-center justify-between border-t border-black/30 pt-5 gap-4">
-                  <div className="flex flex-wrap gap-1.5">
-                    {selectedProject.tags.map((t) => (
-                      <span key={t} className="text-[9px] font-mono text-black bg-gray-50 border border-black px-2 py-0.5 font-bold">
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-
-                  <button
-                    onClick={() => setSelectedProject(null)}
-                    className="px-4 py-2 bg-black text-white text-[10px] font-bold uppercase tracking-widest hover:bg-brand-green hover:text-black transition-all border border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] shrink-0"
-                  >
-                    Close Case
-                  </button>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {selectedProject && (
+        <ProjectCaseStudy
+          project={selectedProject}
+          previousProject={previousProject}
+          nextProject={nextProject}
+          onClose={closeProject}
+          onNavigate={navigateProject}
+        />
+      )}
     </section>
   );
 }

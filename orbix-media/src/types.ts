@@ -49,6 +49,10 @@ export interface ProjectItem {
   description: string;
   image: string;
   tags: string[];
+  challenge: string;
+  approach: string;
+  outcome: string;
+  deliverables: string[];
 }
 
 export interface ContactFormData {

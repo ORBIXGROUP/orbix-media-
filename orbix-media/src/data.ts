@@ -277,7 +277,11 @@ export const featuredProjectsData: ProjectItem[] = [
     description: 'A dark, sleek, premium web application for a Silicon Valley fintech startup, optimized for high conversion rates with smooth page loaders and intuitive micro-interactions.',
     image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80',
     tags: ['Next.js', 'Framer Motion', 'Conversion Optimization'],
-    filters: ['Websites']
+    filters: ['Websites'],
+    challenge: 'Fintech products need to feel secure and sophisticated while making complex information easy to scan and act on.',
+    approach: 'A dark visual system, clear conversion paths, and considered motion bring the product experience together without adding friction.',
+    outcome: 'A polished launch-ready experience designed to build trust and guide visitors toward the next step.',
+    deliverables: ['Fintech product website', 'Conversion-focused page structure', 'Responsive UI and motion system']
   },
   {
     id: 'proj2',
@@ -286,7 +290,11 @@ export const featuredProjectsData: ProjectItem[] = [
     description: 'Crafted a holistic visual system, logo suite, custom brand fonts, and guidelines representing the cutting edge of modern AI model fine-tuning startups.',
     image: '/apex-ai-brand.png',
     tags: ['Vector Logo', 'Typography', 'Brand Manual'],
-    filters: ['Branding']
+    filters: ['Branding'],
+    challenge: 'An early-stage AI company needed to look distinct and credible in a crowded, fast-moving category.',
+    approach: 'A cohesive identity system pairs a memorable mark with a disciplined typographic and visual language.',
+    outcome: 'A flexible brand foundation ready to carry consistently across product, marketing, and launch materials.',
+    deliverables: ['Logo suite', 'Typography direction', 'Brand identity guidelines']
   },
   {
     id: 'proj3',
@@ -295,7 +303,11 @@ export const featuredProjectsData: ProjectItem[] = [
     description: 'Scaled organic Instagram and TikTok views to over 4.2 Million in 90 days, coordinating highly targeted creator gifting and aesthetic UGC content loops.',
     image: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=80',
     tags: ['TikTok Sensation', 'UGC Content', 'Organic Viral'],
-    filters: ['Creative Development']
+    filters: ['Creative Development'],
+    challenge: 'A skincare launch needed a steady stream of authentic creative that could earn attention across short-form video platforms.',
+    approach: 'Creator gifting and UGC-led storytelling gave the campaign a repeatable content engine tailored to social discovery.',
+    outcome: 'The campaign reached more than 4.2 million Instagram and TikTok views in 90 days.',
+    deliverables: ['Creator gifting campaign', 'UGC content direction', 'Instagram and TikTok rollout']
   },
   {
     id: 'proj4',
@@ -304,7 +316,11 @@ export const featuredProjectsData: ProjectItem[] = [
     description: 'Designed and executed full-funnel Meta and Search ad assets, driving 14,000+ trial signups in 60 days with a staggering 340% increase in ROAS.',
     image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80',
     tags: ['Meta Ads', 'Search Engine Ads', 'Copywriting Scaling'],
-    filters: ['Creative Development']
+    filters: ['Creative Development'],
+    challenge: 'A growing SaaS product needed a more intentional acquisition funnel that connected paid clicks with a clear trial signup.',
+    approach: 'Full-funnel Meta and search creative aligned the ad message, landing experience, and signup action.',
+    outcome: 'The campaign generated 14,000+ trial signups in 60 days and increased return on ad spend by 340%.',
+    deliverables: ['Meta and search ad creative', 'Funnel and landing-page direction', 'Campaign copy and optimization']
   },
   {
     id: 'proj5',
@@ -313,7 +329,11 @@ export const featuredProjectsData: ProjectItem[] = [
     description: 'Created a high-converting, single-screen interactive marketing page for a premium luxury real estate project, securing 380+ pre-sales registrations.',
     image: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80',
     tags: ['Tailwind', 'High-Intent Funnel', 'Framer Motion'],
-    filters: ['Websites']
+    filters: ['Websites'],
+    challenge: 'A premium property launch needed a focused digital destination to explain the opportunity and capture qualified interest.',
+    approach: 'A concise, single-screen page prioritizes the property story and a direct registration journey across devices.',
+    outcome: 'The campaign page supported more than 380 pre-sale registrations.',
+    deliverables: ['Responsive property landing page', 'Registration funnel', 'Interactive page experience']
   },
   {
     id: 'proj6',
@@ -322,7 +342,11 @@ export const featuredProjectsData: ProjectItem[] = [
     description: 'A 3D animated explainer video utilizing kinetic typography and custom illustrations, explaining complex supply chains inside of 60 seconds.',
     image: 'https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=800&q=80',
     tags: ['Motion Design', 'Scriptwriting', 'Audio Integration'],
-    filters: ['Creative Development']
+    filters: ['Creative Development'],
+    challenge: 'A complex logistics offering can be difficult to communicate quickly to customers and partners.',
+    approach: 'A short animated explainer uses motion, custom visuals, and kinetic type to make the core story easier to follow.',
+    outcome: 'A concise, reusable explainer asset built to support product education and campaign use.',
+    deliverables: ['60-second explainer concept', 'Motion graphics direction', 'Script and audio integration']
   },
   {
     id: 'proj7',
@@ -331,7 +355,11 @@ export const featuredProjectsData: ProjectItem[] = [
     description: 'A holistic, end-to-end multi-channel Black Friday strategy coordinating SMS broadcasts, Meta ads, custom landing pages, and email flows.',
     image: 'https://images.unsplash.com/photo-1511556532299-8f662fc26c06?auto=format&fit=crop&w=800&q=80',
     tags: ['E-Commerce Masterclass', 'SMS Flows', 'Meta Ads'],
-    filters: ['Creative Development']
+    filters: ['Creative Development'],
+    challenge: 'A seasonal retail moment calls for coordinated messaging across paid, owned, and onsite channels.',
+    approach: 'A connected Black Friday plan aligned SMS, paid social, landing-page creative, and email around one promotion.',
+    outcome: 'A coordinated Q4 campaign framework designed to keep the offer consistent from first touch through follow-up.',
+    deliverables: ['Black Friday campaign strategy', 'SMS and email flows', 'Paid-social and landing-page creative']
   },
   {
     id: 'proj8',
@@ -340,7 +368,11 @@ export const featuredProjectsData: ProjectItem[] = [
     description: 'A mobile-first shopping concept for handmade goods, with product discovery, a featured shipping promotion and clear product categories.',
     image: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-dXUAb3hD1qF5LfLPa7YBv9zJ4HwDhK.png',
     tags: ['Mobile Application', 'E-commerce', 'Product Discovery'],
-    filters: ['Applications', 'Software']
+    filters: ['Applications', 'Software'],
+    challenge: 'Independent makers needed a friendly mobile-first way to discover handcrafted products and understand the value of the marketplace.',
+    approach: 'A product-led shopping concept puts discovery, curated categories, and a shipping promotion within easy reach.',
+    outcome: 'A clearer mobile shopping journey that brings product browsing and promotional messaging into one cohesive experience.',
+    deliverables: ['Mobile shopping UI concept', 'Product discovery flow', 'Category and promotion surfaces']
   }
 ];
 

@@ -1,0 +1,7 @@
+node_modules/
+orbix-media/node_modules/
+orbix-media/dist/
+orbix-media/.env
+orbix-media/.env.*
+!orbix-media/.env.example
+.DS_Store

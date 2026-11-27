@@ -45,6 +45,7 @@ export interface ProjectItem {
   id: string;
   title: string;
   category: string;
+  filters?: string[];
   description: string;
   image: string;
   tags: string[];

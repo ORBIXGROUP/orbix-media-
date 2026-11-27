@@ -276,15 +276,17 @@ export const featuredProjectsData: ProjectItem[] = [
     category: 'Website Design & Development',
     description: 'A dark, sleek, premium web application for a Silicon Valley fintech startup, optimized for high conversion rates with smooth page loaders and intuitive micro-interactions.',
     image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80',
-    tags: ['Next.js', 'Framer Motion', 'Conversion Optimization']
+    tags: ['Next.js', 'Framer Motion', 'Conversion Optimization'],
+    filters: ['Websites']
   },
   {
     id: 'proj2',
     title: 'Apex AI Brand Identity',
     category: 'Brand Identity & Logo Design',
     description: 'Crafted a holistic visual system, logo suite, custom brand fonts, and guidelines representing the cutting edge of modern AI model fine-tuning startups.',
-    image: 'https://images.unsplash.com/photo-1618005198143-d3667bc351ac?auto=format&fit=crop&w=800&q=80',
-    tags: ['Vector Logo', 'Typography', 'Brand Manual']
+    image: '/apex-ai-brand.png',
+    tags: ['Vector Logo', 'Typography', 'Brand Manual'],
+    filters: ['Branding']
   },
   {
     id: 'proj3',
@@ -292,7 +294,8 @@ export const featuredProjectsData: ProjectItem[] = [
     category: 'Social Media & Influencer Campaigns',
     description: 'Scaled organic Instagram and TikTok views to over 4.2 Million in 90 days, coordinating highly targeted creator gifting and aesthetic UGC content loops.',
     image: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=80',
-    tags: ['TikTok Sensation', 'UGC Content', 'Organic Viral']
+    tags: ['TikTok Sensation', 'UGC Content', 'Organic Viral'],
+    filters: ['Creative Development']
   },
   {
     id: 'proj4',
@@ -300,7 +303,8 @@ export const featuredProjectsData: ProjectItem[] = [
     category: 'Paid Advertising (Meta & Google Ads)',
     description: 'Designed and executed full-funnel Meta and Search ad assets, driving 14,000+ trial signups in 60 days with a staggering 340% increase in ROAS.',
     image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80',
-    tags: ['Meta Ads', 'Search Engine Ads', 'Copywriting Scaling']
+    tags: ['Meta Ads', 'Search Engine Ads', 'Copywriting Scaling'],
+    filters: ['Creative Development']
   },
   {
     id: 'proj5',
@@ -308,7 +312,8 @@ export const featuredProjectsData: ProjectItem[] = [
     category: 'Landing Pages & Funnels',
     description: 'Created a high-converting, single-screen interactive marketing page for a premium luxury real estate project, securing 380+ pre-sales registrations.',
     image: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80',
-    tags: ['Tailwind', 'High-Intent Funnel', 'Framer Motion']
+    tags: ['Tailwind', 'High-Intent Funnel', 'Framer Motion'],
+    filters: ['Websites']
   },
   {
     id: 'proj6',
@@ -316,7 +321,8 @@ export const featuredProjectsData: ProjectItem[] = [
     category: 'Creative Design & Videography',
     description: 'A 3D animated explainer video utilizing kinetic typography and custom illustrations, explaining complex supply chains inside of 60 seconds.',
     image: 'https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=800&q=80',
-    tags: ['Motion Design', 'Scriptwriting', 'Audio Integration']
+    tags: ['Motion Design', 'Scriptwriting', 'Audio Integration'],
+    filters: ['Creative Development']
   },
   {
     id: 'proj7',
@@ -324,7 +330,17 @@ export const featuredProjectsData: ProjectItem[] = [
     category: 'Marketing Campaigns',
     description: 'A holistic, end-to-end multi-channel Black Friday strategy coordinating SMS broadcasts, Meta ads, custom landing pages, and email flows.',
     image: 'https://images.unsplash.com/photo-1511556532299-8f662fc26c06?auto=format&fit=crop&w=800&q=80',
-    tags: ['E-Commerce Masterclass', 'SMS Flows', 'Meta Ads']
+    tags: ['E-Commerce Masterclass', 'SMS Flows', 'Meta Ads'],
+    filters: ['Creative Development']
+  },
+  {
+    id: 'proj8',
+    title: 'CraftHunt Mobile Shopping App',
+    category: 'Applications & Software',
+    description: 'A mobile-first shopping concept for handmade goods, with product discovery, a featured shipping promotion and clear product categories.',
+    image: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-dXUAb3hD1qF5LfLPa7YBv9zJ4HwDhK.png',
+    tags: ['Mobile Application', 'E-commerce', 'Product Discovery'],
+    filters: ['Applications', 'Software']
   }
 ];
 

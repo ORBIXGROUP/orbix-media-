@@ -13,16 +13,11 @@ export default function FeaturedWork() {
   const [activeFilter, setActiveFilter] = useState<string>('All');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
-  const filters = ['All', 'Design', 'Branding', 'Campaigns', 'Ads'];
+  const filters = ['All', 'Websites', 'Applications', 'Branding', 'Software', 'Creative Development'];
 
-  const filteredProjects = featuredProjectsData.filter((proj) => {
-    if (activeFilter === 'All') return true;
-    if (activeFilter === 'Design' && (proj.category.includes('Design') || proj.category.includes('Landing Pages'))) return true;
-    if (activeFilter === 'Branding' && proj.category.includes('Brand')) return true;
-    if (activeFilter === 'Campaigns' && (proj.category.includes('Campaign') || proj.category.includes('Social Media'))) return true;
-    if (activeFilter === 'Ads' && proj.category.includes('Paid')) return true;
-    return false;
-  });
+  const filteredProjects = featuredProjectsData.filter((project) =>
+    activeFilter === 'All' || project.filters?.includes(activeFilter)
+  );
 
   return (
     <section className="py-24 bg-white text-black relative border-b-2 border-black" id="work">
@@ -63,10 +58,12 @@ export default function FeaturedWork() {
         </div>
 
         {/* Filters */}
-        <div className="flex flex-wrap items-center justify-center gap-3 mb-12">
+        <div className="flex flex-wrap items-center justify-center gap-3 mb-12" role="group" aria-label="Filter portfolio projects">
           {filters.map((filter) => (
             <button
               key={filter}
+              type="button"
+              aria-pressed={activeFilter === filter}
               onClick={() => setActiveFilter(filter)}
               className={`px-5 py-2.5 border-2 border-black text-xs font-bold uppercase tracking-widest transition-all duration-200 cursor-pointer ${
                 activeFilter === filter
@@ -94,16 +91,28 @@ export default function FeaturedWork() {
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
                 key={proj.id}
-                className="group relative h-[380px] border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] overflow-hidden transition-all duration-200 cursor-pointer"
+                className="group relative h-[280px] sm:h-[320px] border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] overflow-hidden transition-all duration-200 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+                role="button"
+                tabIndex={0}
+                aria-label={`Open ${proj.title} project details`}
+                aria-haspopup="dialog"
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    setSelectedProject(proj);
+                  }
+                }}
                 onClick={() => setSelectedProject(proj)}
               >
                 {/* Image background with zoom on hover */}
                 <div className="absolute inset-0 z-0">
                   <img
                     src={proj.image}
-                    alt={proj.title}
+                    alt={`${proj.title} project preview`}
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    loading="lazy"
+                    decoding="async"
+                    className={`w-full h-full transition-transform duration-700 group-hover:scale-105 ${proj.filters?.includes('Software') ? 'object-contain bg-white p-4' : 'object-cover'}`}
                   />
                   {/* Overlay shadow gradient */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent transition-opacity duration-300" />
@@ -136,10 +145,10 @@ export default function FeaturedWork() {
                         ))}
                       </div>
 
-                      <button className="inline-flex items-center gap-1 text-xs font-bold text-brand-green group-hover:underline">
+                      <span className="inline-flex items-center gap-1 text-xs font-bold text-brand-green group-hover:underline">
                         <span>View Project</span>
                         <Eye className="w-4 h-4" />
-                      </button>
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -166,10 +175,14 @@ export default function FeaturedWork() {
               exit={{ scale: 0.95, y: 20 }}
               transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
               className="relative w-full max-w-3xl bg-white border-2 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] overflow-hidden p-6 md:p-8 flex flex-col md:flex-row gap-8 max-h-[90vh] overflow-y-auto text-black"
+              role="dialog"
+              aria-modal="true"
+              aria-label={`${selectedProject.title} project details`}
             >
               {/* Close Button */}
               <button
                 onClick={() => setSelectedProject(null)}
+                aria-label="Close project details"
                 className="absolute top-5 right-5 text-black hover:bg-brand-green p-1.5 bg-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all cursor-pointer z-30"
                 id="close-modal-btn"
               >
@@ -183,7 +196,9 @@ export default function FeaturedWork() {
                     src={selectedProject.image}
                     alt={selectedProject.title}
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover"
+                    className={`w-full h-full ${selectedProject.filters?.includes('Software') ? 'object-contain bg-white p-3' : 'object-cover'}`}
+                    loading="lazy"
+                    decoding="async"
                   />
                 </div>
                 <div className="bg-gray-50 border-2 border-black p-4 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] flex items-center gap-3">

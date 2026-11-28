@@ -4,11 +4,101 @@
  */
 
 import React, { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { Eye } from 'lucide-react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { ArrowUpRight } from 'lucide-react';
 import { featuredProjectsData } from '../data';
 import { ProjectItem } from '../types';
 import ProjectCaseStudy from './ProjectCaseStudy';
+
+function ProjectCard({ project, onOpen, stagger = false }: { project: ProjectItem; onOpen: (project: ProjectItem) => void; stagger?: boolean; key?: string }) {
+  const prefersReducedMotion = useReducedMotion();
+  const isCraftHunt = project.id === 'proj8';
+  const isNomadBrand = project.id === 'nomad-brand-concept';
+  const previewImage = isNomadBrand ? '/nomad-brand-guidelines.png' : project.image;
+  const projectTitle = isCraftHunt ? 'CraftHunt' : isNomadBrand ? 'NOMAD' : project.title;
+  const projectLabel = isCraftHunt
+    ? 'Mobile Application · Digital Product Design'
+    : isNomadBrand
+      ? 'Brand Identity · Packaging Design'
+      : project.category;
+
+  const handlePointerMove = (event: React.PointerEvent<HTMLButtonElement>) => {
+    if (prefersReducedMotion || event.pointerType !== 'mouse' || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+    event.currentTarget.style.setProperty('--project-tilt-x', `${-y * 8}deg`);
+    event.currentTarget.style.setProperty('--project-tilt-y', `${x * 8}deg`);
+  };
+
+  const resetPointerTilt = (event: React.PointerEvent<HTMLButtonElement>) => {
+    event.currentTarget.style.setProperty('--project-tilt-x', '0deg');
+    event.currentTarget.style.setProperty('--project-tilt-y', '0deg');
+  };
+
+  return (
+    <motion.article
+      layout
+      initial={{ opacity: 0, y: 24 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: 16 }}
+      transition={{ duration: prefersReducedMotion ? 0 : 0.55, ease: [0.16, 1, 0.3, 1] }}
+      className={`project-editorial-card group min-w-0 ${stagger ? 'md:mt-14' : ''}`}
+    >
+      <button
+        type="button"
+        onClick={() => onOpen(project)}
+        onPointerMove={handlePointerMove}
+        onPointerLeave={resetPointerTilt}
+        className={`project-preview-card relative block aspect-[4/3] max-h-[460px] w-full cursor-pointer overflow-hidden rounded-2xl border border-black/10 shadow-[0_16px_42px_rgba(33,31,27,0.12)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black ${isCraftHunt ? 'bg-[#F0E7DC]' : isNomadBrand ? 'bg-[#f7f6f1]' : 'bg-[#f5f3ed]'}`}
+        aria-label={`Open ${project.title} case study`}
+        aria-haspopup="dialog"
+      >
+        {isCraftHunt ? (
+          <div className="flex h-full items-center justify-center gap-[clamp(5px,1.5vw,18px)] px-3 sm:px-5" aria-label="CraftHunt shopping app screens">
+            {[
+              { src: '/crafthunt-categories.png', alt: 'CraftHunt handmade categories screen', position: 'left' },
+              { src: '/crafthunt-browse.png', alt: 'CraftHunt shopping homepage with handmade goods', position: 'center' },
+              { src: '/crafthunt-product.png', alt: 'CraftHunt product detail screen with wishlist and add-to-bag controls', position: 'right' },
+            ].map((screen) => (
+              <div
+                key={screen.position}
+                className={`flex h-[min(320px,85%)] max-w-[31%] items-center overflow-hidden rounded-[18px] border-[5px] border-[#262522] bg-[#fffdf8] shadow-[0_14px_28px_rgba(50,40,30,0.2)] sm:rounded-[22px] sm:border-[6px] ${screen.position === 'center' ? 'z-10' : 'mt-5 opacity-90'}`}
+              >
+                <img src={screen.src} alt={screen.alt} loading="lazy" decoding="async" className="h-full w-auto max-w-full object-contain" />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <img
+            src={previewImage}
+            alt={`${project.title} project preview`}
+            referrerPolicy="no-referrer"
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-contain p-3 sm:p-5"
+          />
+        )}
+        <span className="sr-only">Open project case study</span>
+      </button>
+
+      <div className="flex items-start justify-between gap-4 px-1 pt-5">
+        <div className="min-w-0">
+          <h3 className="font-display text-xl font-semibold tracking-tight text-black sm:text-2xl">{projectTitle}</h3>
+          <p className="mt-1 text-sm text-black/60">{projectLabel}</p>
+        </div>
+        <button
+          type="button"
+          onClick={() => onOpen(project)}
+          aria-label={`View ${project.title} case study`}
+          className="mt-1 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-black/15 transition-colors hover:bg-black hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+        >
+          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+        </button>
+      </div>
+    </motion.article>
+  );
+}
 
 export default function FeaturedWork() {
   const [activeFilter, setActiveFilter] = useState<string>('All');
@@ -20,7 +110,11 @@ export default function FeaturedWork() {
 
   const filters = ['All', 'Websites', 'Applications', 'Branding', 'Software', 'Creative Development'];
 
-  const filteredProjects = featuredProjectsData.filter((project) =>
+  const portfolioOrder = [...featuredProjectsData].sort((first, second) => {
+    const priority = (project: ProjectItem) => project.id === 'proj8' ? 0 : project.id === 'nomad-brand-concept' ? 1 : 2;
+    return priority(first) - priority(second);
+  });
+  const filteredProjects = portfolioOrder.filter((project) =>
     activeFilter === 'All' || project.filters?.includes(activeFilter)
   );
 
@@ -60,7 +154,7 @@ export default function FeaturedWork() {
       <div className="absolute top-0 left-1/12 w-[1px] h-full bg-black/5 pointer-events-none" />
       <div className="absolute top-0 right-1/12 w-[1px] h-full bg-black/5 pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
+      <div className="mx-auto max-w-[1280px] px-5 relative z-10 sm:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <motion.div
@@ -114,80 +208,12 @@ export default function FeaturedWork() {
         {/* Portfolio Grid */}
         <motion.div
           layout
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+          className="mx-auto grid max-w-[1280px] grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-2 md:gap-y-16"
           id="portfolio-grid"
         >
           <AnimatePresence mode="popLayout">
-            {filteredProjects.map((proj) => (
-              <motion.div
-                layout
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                key={proj.id}
-                className="group relative h-[230px] sm:h-[270px] border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] overflow-hidden transition-all duration-200 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
-                role="button"
-                tabIndex={0}
-                aria-label={`Open ${proj.title} project details`}
-                aria-haspopup="dialog"
-                onKeyDown={(event) => {
-                  if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault();
-                    navigateProject(proj);
-                  }
-                }}
-                onClick={() => navigateProject(proj)}
-              >
-                {/* Image background with zoom on hover */}
-                <div className="absolute inset-0 z-0">
-                  <img
-                    src={proj.image}
-                    alt={`${proj.title} project preview`}
-                    referrerPolicy="no-referrer"
-                    loading="lazy"
-                    decoding="async"
-                    className={`w-full h-full transition-transform duration-700 group-hover:scale-105 ${proj.filters?.includes('Software') ? 'object-contain bg-[#faf8f3] p-3 sm:p-4' : 'object-cover'}`}
-                  />
-                  {/* Overlay shadow gradient */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent transition-opacity duration-300" />
-                </div>
-
-                {/* Content Overlay */}
-                <div className="absolute inset-0 z-10 p-6 flex flex-col justify-end">
-                  {/* Category badge */}
-                  <span className="text-[9px] font-mono font-bold uppercase tracking-widest text-black bg-brand-green border border-black px-2.5 py-1 w-fit mb-3">
-                    {proj.category}
-                  </span>
-
-                  {/* Project Title */}
-                  <h3 className="text-xl font-display font-black uppercase tracking-tight text-white group-hover:text-brand-green transition-colors duration-200">
-                    {proj.title}
-                  </h3>
-
-                  {/* Sliding Hidden Panel */}
-                  <div className="h-0 opacity-0 overflow-hidden group-hover:h-auto group-hover:opacity-100 transition-all duration-300 ease-out mt-3">
-                    <p className="text-xs text-gray-200 leading-relaxed mb-4">
-                      {proj.description}
-                    </p>
-
-                    <div className="flex items-center justify-between">
-                      <div className="flex flex-wrap gap-1.5">
-                        {proj.tags.slice(0, 2).map((t) => (
-                          <span key={t} className="text-[9px] font-mono text-black bg-white px-2 py-0.5 border border-black font-bold">
-                            {t}
-                          </span>
-                        ))}
-                      </div>
-
-                      <span className="inline-flex items-center gap-1 text-xs font-bold text-brand-green group-hover:underline">
-                        <span>View Project</span>
-                        <Eye className="w-4 h-4" />
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
+            {filteredProjects.map((proj, index) => (
+              <ProjectCard key={proj.id} project={proj} onOpen={navigateProject} stagger={index % 2 === 1} />
             ))}
           </AnimatePresence>
         </motion.div>

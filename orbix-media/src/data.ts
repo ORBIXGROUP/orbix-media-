@@ -389,7 +389,7 @@ export const featuredProjectsData: ProjectItem[] = [
     title: 'CraftHunt Mobile Shopping App',
     category: 'Applications & Software',
     description: 'A mobile-first shopping concept for handmade goods, with product discovery, a featured shipping promotion and clear product categories.',
-    image: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-dXUAb3hD1qF5LfLPa7YBv9zJ4HwDhK.png',
+    image: '/crafthunt-browse.png',
     gallery: [
       { src: '/crafthunt-browse.png', alt: 'CraftHunt handmade marketplace product browsing screen', caption: 'Discover handmade goods' },
       { src: '/crafthunt-product.png', alt: 'CraftHunt handmade ceramic mug product detail screen', caption: 'Explore product details' },

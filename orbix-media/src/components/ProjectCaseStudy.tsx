@@ -87,7 +87,7 @@ export default function ProjectCaseStudy({
               src={project.image}
               alt={`${project.title} case study visual`}
               referrerPolicy="no-referrer"
-              className={`absolute inset-0 h-full w-full ${project.filters?.includes('Software') ? 'object-contain bg-[#faf8f3] p-4 sm:p-6' : 'object-cover'}`}
+              className={`absolute inset-0 h-full w-full ${project.filters?.includes('Software') || project.id === 'nomad-brand-concept' ? 'object-contain bg-[#F0E7DC] p-4 sm:p-6' : 'object-cover'}`}
             />
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-5 pt-20 sm:p-8 sm:pt-24">
               <span className="inline-block border border-black bg-brand-green px-2.5 py-1 font-mono text-[9px] font-bold uppercase tracking-widest text-black">
@@ -150,7 +150,9 @@ export default function ProjectCaseStudy({
               {project.gallery.map((image) => (
                 <figure key={image.src} className="overflow-hidden border-2 border-black bg-white shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">
                   <div className="aspect-[4/3] max-h-72 overflow-hidden bg-[#faf8f3] p-2 sm:p-3">
+                    <a href={image.src} target="_blank" rel="noreferrer" aria-label={`Open full-resolution image: ${image.alt}`} className="block h-full w-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black">
                     <img src={image.src} alt={image.alt} loading="lazy" decoding="async" className="h-full w-full rounded-sm object-contain" />
+                  </a>
                   </div>
                   <figcaption className="border-t border-black/15 px-3 py-2 font-mono text-[9px] font-bold uppercase tracking-wider text-gray-700">{image.caption}</figcaption>
                 </figure>

@@ -45,6 +45,32 @@ body {
   background: #BFFF00;
 }
 
+/* Editorial portfolio previews */
+.project-preview-card {
+  transform: perspective(1000px) rotateX(var(--project-tilt-x, 0deg)) rotateY(var(--project-tilt-y, 0deg)) scale(var(--project-scale, 1));
+  transform-style: preserve-3d;
+  transition: transform 420ms cubic-bezier(0.2, 0.75, 0.25, 1), box-shadow 420ms ease;
+}
+
+.project-preview-card:hover {
+  --project-scale: 1.015;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .project-preview-card,
+  .project-preview-card:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-preview-card,
+  .project-preview-card:hover {
+    transform: none;
+    transition: none;
+  }
+}
+
 /* Float Animation */
 @keyframes float {
   0% {

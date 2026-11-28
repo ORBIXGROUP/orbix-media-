@@ -64,5 +64,7 @@ export interface ContactFormData {
   website: string;
   service: string;
   budget: string;
+  timeline: string;
+  consent: boolean;
   message: string;
 }

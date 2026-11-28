@@ -18,6 +18,8 @@ export default function Contact() {
     website: '',
     service: '',
     budget: '',
+    timeline: '',
+    consent: false,
     message: ''
   });
 
@@ -40,11 +42,9 @@ export default function Contact() {
     } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
       tempErrors.email = 'Please provide a valid email';
     }
-    if (!formData.phone.trim()) tempErrors.phone = 'Phone number is required';
-    if (!formData.companyName.trim()) tempErrors.companyName = 'Company name is required';
     if (!formData.service) tempErrors.service = 'Please select a service domain';
-    if (!formData.budget) tempErrors.budget = 'Please select a budget scale';
     if (!formData.message.trim()) tempErrors.message = 'Please provide a small context of your request';
+    if (!formData.consent) tempErrors.consent = 'Please confirm that we may respond to your inquiry';
 
     setErrors(tempErrors);
     return Object.keys(tempErrors).length === 0;
@@ -57,6 +57,11 @@ export default function Contact() {
     if (errors[name as keyof ContactFormData]) {
       setErrors((prev) => ({ ...prev, [name]: '' }));
     }
+  };
+
+  const handleConsentChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setFormData((prev) => ({ ...prev, consent: event.target.checked }));
+    if (errors.consent) setErrors((prev) => ({ ...prev, consent: '' }));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -80,11 +85,15 @@ export default function Contact() {
       const templateParams = {
         from_name: formData.fullName.trim(),
         from_email: formData.email.trim(),
-        phone: formData.phone.trim(),
-        company: formData.companyName.trim(),
-        website: formData.website.trim() || 'N/A',
+        reply_to: formData.email.trim(),
+        to_email: 'agencydmr854@gmail.com',
+        phone: formData.phone.trim() || 'Not provided',
+        company: formData.companyName.trim() || 'Not provided',
+        website: formData.website.trim() || 'Not provided',
         service_interested: formData.service,
-        budget_bracket: formData.budget,
+        budget_bracket: formData.budget || 'Not specified (INR)',
+        timeline: formData.timeline || 'Not specified',
+        consent_confirmed: formData.consent ? 'Yes' : 'No',
         message: formData.message.trim(),
         to_name: 'Orbix Media'
       };
@@ -101,6 +110,8 @@ export default function Contact() {
         website: '',
         service: '',
         budget: '',
+        timeline: '',
+        consent: false,
         message: ''
       });
     } catch (error) {
@@ -230,15 +241,14 @@ export default function Contact() {
                   </div>
                 </div>
 
-                {/* Phone & Company Row */}
+                {/* Optional company and phone details */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="flex flex-col gap-2">
-                    <label htmlFor="phone" className="text-xs font-mono font-bold text-black uppercase tracking-wider">Phone Number *</label>
+                    <label htmlFor="phone" className="text-xs font-mono font-bold text-black uppercase tracking-wider">Phone Number <span className="text-gray-500 font-normal">(Optional)</span></label>
                     <input
                       id="phone"
                       type="tel"
                       name="phone"
-                      required
                       value={formData.phone}
                       onChange={handleInputChange}
                       placeholder="e.g. +1 (555) 019-2834"
@@ -250,12 +260,11 @@ export default function Contact() {
                   </div>
 
                   <div className="flex flex-col gap-2">
-                    <label htmlFor="companyName" className="text-xs font-mono font-bold text-black uppercase tracking-wider">Company Name *</label>
+                    <label htmlFor="companyName" className="text-xs font-mono font-bold text-black uppercase tracking-wider">Company Name <span className="text-gray-500 font-normal">(Optional)</span></label>
                     <input
                       id="companyName"
                       type="text"
                       name="companyName"
-                      required
                       value={formData.companyName}
                       onChange={handleInputChange}
                       placeholder="e.g. Pied Piper Inc."
@@ -270,10 +279,11 @@ export default function Contact() {
                 {/* Website (Optional) & Service dropdown Row */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="flex flex-col gap-2">
-                    <label className="text-xs font-mono font-bold text-black uppercase tracking-wider">
+                    <label htmlFor="website" className="text-xs font-mono font-bold text-black uppercase tracking-wider">
                       Website <span className="text-gray-500 font-normal">(Optional)</span>
                     </label>
                     <input
+                      id="website"
                       type="url"
                       name="website"
                       value={formData.website}
@@ -309,26 +319,46 @@ export default function Contact() {
                   </div>
                 </div>
 
-                {/* Budget Range Dropdown */}
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="budget" className="text-xs font-mono font-bold text-black uppercase tracking-wider">Monthly Budget (INR) *</label>
-                  <select
-                    id="budget"
-                    name="budget"
-                    required
-                    value={formData.budget}
-                    onChange={handleInputChange}
-                    className={`px-4 py-3 bg-white border-2 ${
-                      errors.budget ? 'border-red-600' : 'border-black'
-                    } text-black outline-none text-sm transition-all shadow-[2px_2px_0px_0px_rgba(0,0,0,0.15)]`}
-                  >
-                    <option value="" disabled className="text-gray-400 bg-white">Select monthly project budget...</option>
-                    <option value="Below INR 10,000" className="bg-white text-black">Below ₹10,000 / month</option>
-                    <option value="INR 10,000–25,000" className="bg-white text-black">₹10,000–₹25,000 / month</option>
-                    <option value="INR 25,000–50,000" className="bg-white text-black">₹25,000–₹50,000 / month</option>
-                    <option value="INR 50,000+" className="bg-white text-black">₹50,000+ / month</option>
-                  </select>
-                  {errors.budget && <span className="text-[10px] text-red-600 font-mono mt-0.5">{errors.budget}</span>}
+                {/* Budget and timeline are optional, with every budget range explicitly in INR */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="flex flex-col gap-2">
+                    <label htmlFor="budget" className="text-xs font-mono font-bold text-black uppercase tracking-wider">
+                      Monthly Budget — INR <span className="text-gray-500 font-normal">(Optional)</span>
+                    </label>
+                    <select
+                      id="budget"
+                      name="budget"
+                      value={formData.budget}
+                      onChange={handleInputChange}
+                      className="px-4 py-3 bg-white border-2 border-black text-black outline-none text-sm transition-all shadow-[2px_2px_0px_0px_rgba(0,0,0,0.15)]"
+                    >
+                      <option value="" className="text-gray-400 bg-white">Select an INR budget...</option>
+                      <option value="Under INR 5,000" className="bg-white text-black">Under ₹5,000 / month</option>
+                      <option value="INR 5,000–15,000" className="bg-white text-black">₹5,000–₹15,000 / month</option>
+                      <option value="INR 15,000–50,000" className="bg-white text-black">₹15,000–₹50,000 / month</option>
+                      <option value="INR 50,000+" className="bg-white text-black">₹50,000+ / month</option>
+                      <option value="Discuss budget" className="bg-white text-black">Let&apos;s discuss</option>
+                    </select>
+                  </div>
+
+                  <div className="flex flex-col gap-2">
+                    <label htmlFor="timeline" className="text-xs font-mono font-bold text-black uppercase tracking-wider">
+                      Timeline <span className="text-gray-500 font-normal">(Optional)</span>
+                    </label>
+                    <select
+                      id="timeline"
+                      name="timeline"
+                      value={formData.timeline}
+                      onChange={handleInputChange}
+                      className="px-4 py-3 bg-white border-2 border-black text-black outline-none text-sm transition-all shadow-[2px_2px_0px_0px_rgba(0,0,0,0.15)]"
+                    >
+                      <option value="">When are you looking to start?</option>
+                      <option value="As soon as possible">As soon as possible</option>
+                      <option value="Within one month">Within one month</option>
+                      <option value="1–3 months">1–3 months</option>
+                      <option value="Flexible">Flexible</option>
+                    </select>
+                  </div>
                 </div>
 
                 {/* Message TextArea */}
@@ -347,6 +377,23 @@ export default function Contact() {
                     } text-black outline-none text-sm transition-all focus:bg-gray-50 shadow-[2px_2px_0px_0px_rgba(0,0,0,0.15)] resize-none`}
                   />
                   {errors.message && <span className="text-[10px] text-red-600 font-mono mt-0.5">{errors.message}</span>}
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="consent" className="flex items-start gap-3 text-xs leading-5 text-gray-700">
+                    <input
+                      id="consent"
+                      name="consent"
+                      type="checkbox"
+                      required
+                      checked={formData.consent}
+                      onChange={handleConsentChange}
+                      aria-describedby={errors.consent ? 'consent-error' : undefined}
+                      className="mt-1 h-4 w-4 shrink-0 accent-black"
+                    />
+                    <span>I agree that Orbix Media may use these details to respond to my inquiry.</span>
+                  </label>
+                  {errors.consent && <span id="consent-error" className="text-[10px] text-red-600 font-mono">{errors.consent}</span>}
                 </div>
 
                 {/* Submit Button */}

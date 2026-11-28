@@ -274,9 +274,14 @@ export const featuredProjectsData: ProjectItem[] = [
     id: 'proj1',
     title: 'Next-Gen FinTech UI/UX & Launch',
     category: 'Website Design & Development',
-    description: 'A dark, sleek, premium web application for a Silicon Valley fintech startup, optimized for high conversion rates with smooth page loaders and intuitive micro-interactions.',
-    image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80',
-    tags: ['Next.js', 'Framer Motion', 'Conversion Optimization'],
+    description: 'A dark, sleek, premium web experience for a fintech product concept, with a clear landing page and a polished dashboard preview.',
+    image: '/fintech-web-preview.png',
+    gallery: [
+      { src: '/fintech-web-preview.png', alt: 'Northstar fintech landing page website concept', caption: 'Desktop website direction' },
+      { src: '/fintech-dashboard-preview.png', alt: 'Northstar fintech dashboard interface concept', caption: 'Product dashboard preview' }
+    ],
+    tags: ['Website Design', 'Product UI', 'Responsive Experience'],
+
     filters: ['Websites'],
     challenge: 'Fintech products need to feel secure and sophisticated while making complex information easy to scan and act on.',
     approach: 'A dark visual system, clear conversion paths, and considered motion bring the product experience together without adding friction.',
@@ -295,6 +300,24 @@ export const featuredProjectsData: ProjectItem[] = [
     approach: 'A cohesive identity system pairs a memorable mark with a disciplined typographic and visual language.',
     outcome: 'A flexible brand foundation ready to carry consistently across product, marketing, and launch materials.',
     deliverables: ['Logo suite', 'Typography direction', 'Brand identity guidelines']
+  },
+  {
+    id: 'nomad-brand-concept',
+    title: 'NOMAD Cold Brew Brand Concept',
+    category: 'Brand Identity & Packaging',
+    description: 'A concept identity for a modern cold brew label, bringing a restrained wordmark, warm neutrals, sage accents, and a consistent packaging system together.',
+    image: '/nomad-coldbrew-packaging.png',
+    gallery: [
+      { src: '/nomad-brand-guidelines.png', alt: 'NOMAD Cold Brew visual identity and packaging guidelines board', caption: 'Brand guidelines and visual system' },
+      { src: '/nomad-coldbrew-can.png', alt: 'NOMAD Cold Brew can concept on a limestone display', caption: 'Can label and photography direction' },
+      { src: '/nomad-coldbrew-packaging.png', alt: 'NOMAD Cold Brew multipack, cans, and takeaway cup concept', caption: 'Packaging applications' }
+    ],
+    tags: ['Brand Concept', 'Packaging', 'Visual Identity'],
+    filters: ['Branding'],
+    challenge: 'A new cold brew concept needs a distinctive identity that feels calm, premium, and easy to recognize across packaging.',
+    approach: 'A bold wordmark, warm white materials, sage accents, and natural product photography establish one consistent visual language.',
+    outcome: 'A cohesive concept system shows how the identity can extend from its guidelines into can, carton, and takeaway-cup applications.',
+    deliverables: ['Wordmark and visual direction', 'Color and typography guidelines', 'Can and multipack packaging concepts']
   },
   {
     id: 'proj3',

@@ -144,12 +144,12 @@ export default function ProjectCaseStudy({
                 <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500">A closer look</p>
                 <h3 id="project-gallery-title" className="mt-1 font-display text-xl font-black uppercase tracking-tight sm:text-2xl">{project.title} gallery</h3>
               </div>
-              <p className="max-w-xs text-xs leading-5 text-gray-600">A compact look at the key screens behind the shopping experience.</p>
+              <p className="max-w-xs text-xs leading-5 text-gray-600">A compact look at the key visuals and screens behind this project.</p>
             </div>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-5">
+            <div className={`grid grid-cols-1 gap-4 sm:gap-5 ${project.gallery.length >= 3 ? 'sm:grid-cols-2 lg:grid-cols-3' : 'sm:grid-cols-2'}`}>
               {project.gallery.map((image) => (
                 <figure key={image.src} className="overflow-hidden border-2 border-black bg-white shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">
-                  <div className="aspect-[4/5] max-h-72 overflow-hidden bg-[#faf8f3] p-2 sm:p-3">
+                  <div className="aspect-[4/3] max-h-72 overflow-hidden bg-[#faf8f3] p-2 sm:p-3">
                     <img src={image.src} alt={image.alt} loading="lazy" decoding="async" className="h-full w-full rounded-sm object-contain" />
                   </div>
                   <figcaption className="border-t border-black/15 px-3 py-2 font-mono text-[9px] font-bold uppercase tracking-wider text-gray-700">{image.caption}</figcaption>
